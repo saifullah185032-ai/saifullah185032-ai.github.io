@@ -129,24 +129,52 @@ Enterprise Solutions Consultant
 <div class="container">
   <p class="eyebrow">Projects</p>
   <h2>Things I've built</h2>
-  <p class="section-intro">Three public projects and one internal tool. Employer and customer details are not shown.</p>
-
-  <article class="featured reveal" style="margin-top:30px">
-    <div class="body">
-      <span class="eyebrow">Featured · Security tooling</span>
-      <h3><img src="assets/netshield-logo.png" alt="" width="44" height="44">NetShield</h3>
-      <p>A Windows application for assessing the security of a network you own. It discovers devices with Nmap, matches software versions to known CVEs (with known-exploited and EPSS data), audits Wi-Fi, checks the host itself and turns everything into one explainable score, then compares scans to prove a fix worked. A portable command-line Agent shares the same engine.</p>
-      <div class="mini"><div><b>14</b><span>.NET projects</span></div><div><b>270+</b><span>Tests</span></div><div><b>18</b><span>Screens</span></div><div><b>Local</b><span>Data on your PC</span></div></div>
-      <div class="tags"><b>C#</b><b>.NET 10</b><b>WPF</b><b>Python</b><b>FastAPI</b><b>Nmap</b><b>NVD · EPSS</b><b>SQLite</b></div>
-      <div class="actions" style="margin-bottom:0"><a class="button primary" href="netshield.html">Read the case study →</a><a class="button secondary repo-pending" data-repo="NetShield" href="https://github.com/saifullah185032-ai/NetShield" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
-    </div>
-    <div class="art"><img src="assets/netshield-architecture.svg" alt="NetShield architecture diagram" loading="lazy"></div>
-  </article>
-
-  <div class="cards">
-    <article class="card reveal"><span>Open-source AI system</span><h3>RAGForge</h3><p>A Retrieval-Augmented Generation system that answers questions about your own documents, with citations, and runs fully on your own machine. It chunks and embeds documents, stores them in a swappable vector store (in-memory or Qdrant), combines semantic and keyword search, and lets a local language model write answers only from the retrieved passages. An evaluation harness measures retrieval quality, so every change is judged by numbers.</p><div class="tags"><b>C#</b><b>.NET 9</b><b>RAG</b><b>Ollama</b><b>Qdrant</b><b>Hybrid search</b><b>Docker</b></div><div><a href="ragforge.html" style="margin-right:18px">Read the case study →</a><a href="https://github.com/saifullah185032-ai/RAGForge" class="repo-pending" data-repo="RAGForge" target="_blank" rel="noopener">Code on GitHub →</a></div></article>
-    <article class="card reveal"><span>Windows desktop app</span><h3>Reelsmith</h3><p>A video editor for turning long recordings into finished videos. It removes unwanted frames, shuffles and cuts, adds captions, music and script voiceovers, and handles videos over 30 minutes by working in sections so the disk never fills up. Includes light/dark themes, right-to-left layout and an offline signed-licence system with a free trial.</p><div class="tags"><b>C#</b><b>WPF</b><b>FFmpeg</b><b>Installer</b><b>Licensing</b></div><div><a href="reelsmith.html" style="margin-right:18px">Read the case study →</a><a href="https://github.com/saifullah185032-ai/reelsmith" class="repo-pending" data-repo="reelsmith" target="_blank" rel="noopener">Download and docs on GitHub →</a></div></article>
-    <article class="card reveal" style="grid-column:1/-1"><span>Internal tool <b class="badge">Proprietary</b></span><h3>Terminal Archiver</h3><p>A background Windows service that collects diagnostics from self-service terminals on a schedule (files, event logs, registry keys, command output, folder inventories) into verified, password-protected archives. It reports its own health, detects hung runs, recovers after crashes or power loss, and keeps running through a missing or bad configuration. Built on .NET 10 with a silent installer for fleet rollout.</p><div class="tags"><b>C#</b><b>.NET 10</b><b>Windows Service</b><b>Resilience</b><b>Deployment</b></div><a href="terminal-archiver.html">Read the case study →</a><p class="note">Built for internal operational use, so code and installer are not public. Details on request.</p></article>
+  <p class="section-intro">Three public projects and one internal tool, each with a full case study. Employer and customer details are not shown, and the internal tool's code is not public.</p>
+  <div class="showcase">
+    <article class="featured  reveal" style="--pa:#6ee7d8">
+      <div class="body">
+        <span class="eyebrow">Featured · Security tooling</span>
+        <h3><img src="assets/netshield-logo.png" alt="" width="44" height="44">NetShield</h3>
+        <p>A Windows application for assessing the security of a network you own. It discovers devices with Nmap, matches software versions to known CVEs (with known-exploited and EPSS data), audits Wi-Fi, checks the host itself and turns everything into one explainable score, then compares scans to prove a fix worked. A portable command-line Agent shares the same engine.</p>
+        <div class="mini"><div><b>14</b><span>.NET projects</span></div><div><b>270+</b><span>Tests</span></div><div><b>18</b><span>Screens</span></div><div><b>Local</b><span>Data on your PC</span></div></div>
+        <div class="tags" style="margin-bottom:22px"><b>C#</b><b>.NET 10</b><b>WPF</b><b>Python</b><b>FastAPI</b><b>Nmap</b><b>NVD · EPSS</b><b>SQLite</b></div>
+        <div class="actions"><a class="button primary" href="netshield.html">Read the case study →</a><a class="button secondary repo-pending" data-repo="NetShield" href="https://github.com/saifullah185032-ai/NetShield" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+      </div>
+      <div class="art"><img src="assets/netshield-architecture.svg" alt="NetShield architecture diagram" loading="lazy"></div>
+    </article>
+    <article class="featured flip reveal" style="--pa:#f5b942">
+      <div class="body">
+        <span class="eyebrow">Open-source AI system</span>
+        <h3><span class="pj-icon">R</span>RAGForge</h3>
+        <p>A Retrieval-Augmented Generation system that answers questions about your own documents, with citations, and runs fully on your own machine. It chunks and embeds documents, stores them in a swappable vector store (in-memory or Qdrant), combines semantic and keyword search, and lets a local language model write answers only from the retrieved passages. An evaluation harness measures retrieval quality, so every change is judged by numbers.</p>
+        <div class="mini"><div><b>120+</b><span>Tests</span></div><div><b>2</b><span>Vector stores</span></div><div><b>3</b><span>Retrieval modes</span></div><div><b>0</b><span>Cloud dependencies</span></div></div>
+        <div class="tags" style="margin-bottom:22px"><b>C#</b><b>.NET 9</b><b>RAG</b><b>Ollama</b><b>Qdrant</b><b>Hybrid search</b><b>Docker</b></div>
+        <div class="actions"><a class="button primary" href="ragforge.html">Read the case study →</a><a class="button secondary repo-pending" data-repo="RAGForge" href="https://github.com/saifullah185032-ai/RAGForge" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+      </div>
+      <div class="art"><img src="assets/ragforge-pipeline.svg" alt="RAGForge indexing and querying pipelines" loading="lazy"></div>
+    </article>
+    <article class="featured  reveal" style="--pa:#a78bfa">
+      <div class="body">
+        <span class="eyebrow">Windows desktop app</span>
+        <h3><span class="pj-icon">Rs</span>Reelsmith</h3>
+        <p>A video editor for turning long recordings into finished videos. It removes unwanted frames, shuffles and cuts, adds captions, music and script voiceovers, and handles videos over 30 minutes by working in sections so the disk never fills up. Includes light/dark themes, right-to-left layout and an offline signed-licence system with a free trial.</p>
+        <div class="mini"><div><b>3</b><span>Processing paths</span></div><div><b>30+ min</b><span>Videos in sections</span></div><div><b>500</b><span>Frame cuts per video</span></div><div><b>14 days</b><span>Free trial</span></div></div>
+        <div class="tags" style="margin-bottom:22px"><b>C#</b><b>WPF</b><b>FFmpeg</b><b>Installer</b><b>Licensing</b></div>
+        <div class="actions"><a class="button primary" href="reelsmith.html">Read the case study →</a><a class="button secondary repo-pending" data-repo="reelsmith" href="https://github.com/saifullah185032-ai/reelsmith" target="_blank" rel="noopener">Download and docs ↗</a></div>
+      </div>
+      <div class="art"><img src="assets/reelsmith-pipeline.svg" alt="Reelsmith processing paths diagram" loading="lazy"></div>
+    </article>
+    <article class="featured flip reveal" style="--pa:#38bdf8">
+      <div class="body">
+        <span class="eyebrow">Internal tool</span>
+        <h3><span class="pj-icon">TA</span>Terminal Archiver <span class="badge-pill">Proprietary</span></h3>
+        <p>A background Windows service that collects diagnostics from self-service terminals on a schedule (files, event logs, registry keys, command output, folder inventories) into verified, password-protected archives. It reports its own health, detects hung runs, recovers after crashes or power loss, and keeps running through a missing or bad configuration. Built on .NET 10 with a silent installer for fleet rollout.</p>
+        <div class="mini"><div><b>158</b><span>Tests</span></div><div><b>7k+</b><span>Lines of C#</span></div><div><b>8</b><span>Run phases</span></div><div><b>1</b><span>Executable</span></div></div>
+        <div class="tags" style="margin-bottom:22px"><b>C#</b><b>.NET 10</b><b>Windows Service</b><b>Resilience</b><b>Deployment</b></div>
+        <div class="actions"><a class="button primary" href="terminal-archiver.html">Read the case study →</a><a class="button secondary" href="mailto:Saif.pro.ds@gmail.com?subject=Terminal%20Archiver">Ask for details</a></div>
+      </div>
+      <div class="art"><img src="assets/terminal-archiver-run.svg" alt="Terminal Archiver run phases diagram" loading="lazy"></div>
+    </article>
   </div>
 </div>
 </section>
