@@ -79,6 +79,18 @@
   <h2>Three processing paths.</h2>
   <p class="section-intro">Reelsmith inspects what you asked for and picks the path automatically, so a simple trim of hours of video takes seconds and a shuffle never writes the whole video as pictures.</p>
   <div class="diagram reveal" style="margin-top:28px"><img src="assets/reelsmith-pipeline.svg" alt="Reelsmith picks fast copy, direct export or large-video shuffle depending on the edit" loading="lazy"></div>
+  <div class="picker reveal" id="picker">
+    <div class="pick-in"><h3>Which path would Reelsmith use?</h3><p>Tick what you want to do to a video.</p>
+      <label><input type="checkbox" value="trim"> Trim the start or end</label>
+      <label><input type="checkbox" value="sound"> Remove or replace the sound</label>
+      <label><input type="checkbox" value="captions"> Add captions</label>
+      <label><input type="checkbox" value="shape"> Change shape (16:9, 9:16, 1:1) or size</label>
+      <label><input type="checkbox" value="exact"> Cut on the exact frame</label>
+      <label><input type="checkbox" value="frames"> Delete unwanted frames</label>
+      <label><input type="checkbox" value="shuffle"> Shuffle effect</label>
+    </div>
+    <div class="pick-out" id="pick-out"><span class="pill">Nothing selected</span><b>Pick one or more edits</b><p>The result appears here.</p></div>
+  </div>
   <table class="table" style="margin-top:22px">
     <tr><th>Path</th><th>Used when</th><th>Disk use</th><th>Quality</th></tr>
     <tr><td>Fast copy</td><td>Trim only, or remove or replace sound</td><td>Almost none</td><td>No loss</td></tr>

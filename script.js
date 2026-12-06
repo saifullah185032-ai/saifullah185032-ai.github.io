@@ -132,3 +132,57 @@
     if (themeBtn) themeBtn.addEventListener('click', function () { setTimeout(function () { col = getComputedStyle(root).getPropertyValue('--accent').trim(); }, 50); });
   }
 })();
+
+/* ---- demos ---- */
+(function () {
+  // NetShield score calculator
+  var calc = document.getElementById('calc');
+  if (calc) {
+    var ids = ['c', 'h', 'm', 'l'], pts = [25, 12, 5, 1], ring = document.getElementById('ring');
+    function upd() {
+      var n = ids.map(function (i) { var v = +document.getElementById('s-' + i).value; document.getElementById('v-' + i).textContent = v; return v; });
+      var ded = n.reduce(function (a, v, i) { return a + v * pts[i]; }, 0), sc = Math.max(0, 100 - ded);
+      var g = sc >= 90 ? 'A' : sc >= 75 ? 'B' : sc >= 60 ? 'C' : sc >= 40 ? 'D' : 'F';
+      document.getElementById('score').textContent = sc; document.getElementById('grade').textContent = 'Grade ' + g;
+      ring.style.strokeDashoffset = 326.7 * (1 - sc / 100);
+      ring.style.stroke = sc >= 75 ? 'var(--accent)' : sc >= 60 ? '#f5b942' : '#f87171';
+      document.getElementById('calc-text').textContent = '100 − (' + n[0] + '×25 + ' + n[1] + '×12 + ' + n[2] + '×5 + ' + n[3] + '×1) = ' + sc;
+    }
+    ids.forEach(function (i) { document.getElementById('s-' + i).addEventListener('input', upd); }); upd();
+  }
+  // Reelsmith path picker
+  var pk = document.getElementById('picker');
+  if (pk) {
+    var out = document.getElementById('pick-out');
+    function pick() {
+      var on = [].slice.call(pk.querySelectorAll('input:checked')).map(function (i) { return i.value; });
+      function has(x) { return on.indexOf(x) > -1; }
+      var cls = '', pill, name, why;
+      if (!on.length) { pill = 'Nothing selected'; name = 'Pick one or more edits'; why = 'The result appears here.'; }
+      else if (has('shuffle')) { cls = 'shuffle'; pill = 'Large-video shuffle'; name = 'Section by section'; why = 'The video is split into sections, shuffled and encoded in parallel, then joined without re-encoding. Disk use stays around two sections. Other edits you picked are applied in the same pass.'; }
+      else if (has('captions') || has('shape') || has('exact') || has('frames')) { cls = 'direct'; pill = 'Direct export'; name = 'One pass, re-encoded once'; why = 'Captions, a new shape or size, an exact cut or removed frames need a re-encode. Reelsmith does it in a single pass, using the graphics card when available, and writes only the finished file.'; }
+      else { cls = 'fast'; pill = 'Fast copy'; name = 'Seconds, no quality loss'; why = 'Only trimming or changing the sound: the picture is copied, not re-encoded, so even hours of video take seconds and need almost no disk space.'; }
+      out.className = 'pick-out ' + cls; out.innerHTML = '<span class="pill">' + pill + '</span><b>' + name + '</b><p>' + why + '</p>';
+    }
+    pk.addEventListener('change', pick);
+  }
+  // Stack explorer
+  var ep = document.getElementById('ex-p');
+  if (ep) {
+    var data = { 'NetShield': ['C#', '.NET 10', 'WPF', 'Python', 'FastAPI', 'Nmap', 'NVD · EPSS', 'SQLite'], 'RAGForge': ['C#', '.NET 9', 'RAG', 'Ollama', 'Qdrant', 'Hybrid search', 'Docker'], 'Reelsmith': ['C#', 'WPF', 'FFmpeg', 'Installer', 'Licensing'], 'Terminal Archiver': ['C#', '.NET 10', 'Windows Service', 'Resilience', 'Deployment'] };
+    var all = []; Object.keys(data).forEach(function (k) { data[k].forEach(function (t) { if (all.indexOf(t) < 0) all.push(t); }); });
+    var et = document.getElementById('ex-t'), note = document.getElementById('ex-note'), cur = null;
+    Object.keys(data).forEach(function (k) { var b = document.createElement('button'); b.className = 'chip-btn'; b.textContent = k; b.dataset.k = k; ep.appendChild(b); });
+    all.forEach(function (t) { var s = document.createElement('span'); s.textContent = t; et.appendChild(s); });
+    function reset() { ep.querySelectorAll('.chip-btn').forEach(function (b) { b.classList.remove('on'); }); et.querySelectorAll('span').forEach(function (s) { s.classList.remove('on'); }); et.classList.remove('dim'); }
+    ep.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip-btn'); if (!b) return; var same = cur === b.dataset.k; reset(); if (same) { cur = null; note.textContent = 'Select a project to see the technologies it uses, or a technology to see where it is used.'; return; }
+      cur = b.dataset.k; b.classList.add('on'); et.classList.add('dim'); et.querySelectorAll('span').forEach(function (s) { if (data[cur].indexOf(s.textContent) > -1) s.classList.add('on'); }); note.textContent = cur + ' uses ' + data[cur].length + ' of these.';
+    });
+    et.addEventListener('click', function (e) {
+      var s = e.target.closest('span'); if (!s) return; reset(); cur = null; s.classList.add('on'); et.classList.add('dim'); var t = s.textContent;
+      var used = Object.keys(data).filter(function (k) { return data[k].indexOf(t) > -1; }); ep.querySelectorAll('.chip-btn').forEach(function (b) { if (used.indexOf(b.dataset.k) > -1) b.classList.add('on'); });
+      note.textContent = t + ' appears in: ' + used.join(', ') + '.';
+    });
+  }
+})();

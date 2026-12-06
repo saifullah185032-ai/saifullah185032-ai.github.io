@@ -121,6 +121,21 @@ exit    1 if a finding is at or above "high"</span>
     <div class="box"><h3>Score to grade</h3>
       <table class="table"><tr><th>Score</th><th>Grade</th></tr><tr><td>90 – 100</td><td>A</td></tr><tr><td>75 – 89</td><td>B</td></tr><tr><td>60 – 74</td><td>C</td></tr><tr><td>40 – 59</td><td>D</td></tr><tr><td>below 40</td><td>F</td></tr></table></div>
   </div>
+  <div class="calc reveal" id="calc">
+    <div class="calc-in">
+      <h3>Try the score</h3>
+      <p>Move the sliders to set how many active findings you have. The score uses the same formula as the app.</p>
+      <label>Critical <b id="v-c">0</b><input type="range" id="s-c" min="0" max="6" value="0"></label>
+      <label>High <b id="v-h">1</b><input type="range" id="s-h" min="0" max="10" value="1"></label>
+      <label>Medium <b id="v-m">2</b><input type="range" id="s-m" min="0" max="15" value="2"></label>
+      <label>Low <b id="v-l">1</b><input type="range" id="s-l" min="0" max="25" value="1"></label>
+    </div>
+    <div class="calc-out">
+      <svg viewBox="0 0 120 120" width="190" height="190" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .5s,stroke .3s"/></svg>
+      <div class="calc-num"><b id="score">100</b><span id="grade">A</span></div>
+      <p id="calc-text">100 − (0×25 + 0×12 + 0×5 + 0×1)</p>
+    </div>
+  </div>
   <p class="section-intro" style="margin-top:22px">Starts at 100, floor 0. Keyword-only CVE matches are listed but not scored, because a bare protocol name once matched a 2002 vulnerability and cost a modern PC points it did not deserve.</p>
 </div>
 </section>
