@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NetShield: a defensive network security assessment tool for Windows in C# / .NET 10 with a Python engine, CVE and EPSS enrichment, an explainable risk score and scan comparison. Case study by Saif Ullah.">
+<title>NetShield | Project case study | Saif Ullah</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#060d14">
+<meta property="og:title" content="NetShield | Project case study | Saif Ullah">
+<meta property="og:description" content="Defensive network security assessment for Windows: discovery, CVE and EPSS matching, one explainable score, and proof that fixes worked.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saifullah185032-ai.github.io/netshield.html">
+<meta property="og:image" content="https://saifullah185032-ai.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html#home"><span class="brand-badge">SU</span><span class="brand-text">Saif Ullah<span class="brand-sub">Enterprise Systems · AI & Data</span></span></a>
+    <nav id="site-nav" aria-label="Main"><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a></nav>
+    <div class="tools"><button class="icon-btn" id="theme-btn" aria-label="Toggle light and dark theme">☀</button><button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Project case study · Security tooling</p>
+      <h1>Net<span>Shield</span></h1>
+      <p class="lead">A Windows application that assesses the security of a network you own: it finds what is connected, matches software to known vulnerabilities, scores the result with a formula it shows you, and proves whether your fixes worked. Built in C# / .NET 10 with a small Python engine, one tested component at a time.</p>
+      <div class="actions">
+        <a class="button primary repo-pending" href="https://github.com/saifullah185032-ai/NetShield" data-repo="NetShield" target="_blank" rel="noopener">View code on GitHub ↗</a>
+        <a class="button secondary" href="index.html#projects">← Back to projects</a>
+      </div>
+      <div class="tags"><b>C#</b><b>.NET 10</b><b>WPF</b><b>Python</b><b>FastAPI</b><b>Nmap</b><b>TShark</b><b>NVD</b><b>EPSS</b><b>SQLite</b><b>xUnit</b></div>
+    </div>
+    <div class="hero-card">
+      <div class="terminal-top"><i></i><i></i><i></i></div>
+      <pre><code><span class="m"># the portable Agent: assess this PC, fail a build on high findings</span>
+<span class="c">&gt;</span> netshield-agent scan --cve --severity-threshold high
+
+<span class="m">reads   registry, listening ports + owning program
+checks  firewall, SMBv1, RDP/NLA, UAC, Defender,
+        updates, auto sign-in, LLMNR
+matches installed software to CVEs (NVD, EPSS)
+writes  result.json  report.html
+exit    1 if a finding is at or above "high"</span>
+
+<span class="c">&gt;</span> netshield-agent compare before.json after.json</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="At a glance"><div class="container">
+  <div class="stat"><b>14</b><span>.NET projects in layered architecture</span></div>
+  <div class="stat"><b>270+</b><span>Automated tests (C# and Python)</span></div>
+  <div class="stat"><b>18</b><span>Screens in the desktop app</span></div>
+  <div class="stat"><b>1</b><span>Score, with its formula always shown</span></div>
+</div></section>
+
+<section class="section">
+<div class="container">
+  <p class="eyebrow">In action</p>
+  <h2>The app, running on a real network.</h2>
+  <div class="two-box" style="margin-top:24px">
+    <figure class="diagram reveal" style="margin:0"><img src="assets/screenshots/dashboard.png" alt="NetShield dashboard with risk score 89 (B), device count and findings by severity" loading="lazy"><figcaption class="section-intro" style="padding:12px 16px;font-size:.9rem">Dashboard: one score, severity counts and a “fix first” list.</figcaption></figure>
+    <figure class="diagram reveal" style="margin:0"><img src="assets/screenshots/network-discovery.png" alt="NetShield network discovery with a running Nmap scan, progress bar and live log" loading="lazy"><figcaption class="section-intro" style="padding:12px 16px;font-size:.9rem">Network Discovery with real Nmap progress. Wi-Fi names and MAC addresses redacted.</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="container reveal">
+  <p class="eyebrow">Overview</p>
+  <h2>Findings you can trust, and re-check.</h2>
+  <div class="two-col">
+    <p><strong>The problem.</strong> Most scanners produce a long list and a scary number. Keyword matches look like confirmed vulnerabilities, progress bars are guesses, and nobody can tell whether last week's fix actually worked.</p>
+    <p><strong>The approach.</strong> NetShield only reports what it can support. Exact-CPE CVE matches are scored; keyword-only matches are shown as leads. Progress is what Nmap really printed. Every finding has a status and a reason, and two scans can be compared to confirm a fix.</p>
+  </div>
+</div>
+</section>
+
+<section class="section alt">
+<div class="container">
+  <p class="eyebrow">Architecture</p>
+  <h2>A desktop app, a CLI, and a loopback-only engine.</h2>
+  <p class="section-intro">The WPF app and the Agent share the same .NET libraries. Anything that needs raw network access runs in a small Python process that the app starts and talks to over loopback.</p>
+  <div class="diagram reveal" style="margin-top:28px"><img src="assets/netshield-architecture.svg" alt="NetShield architecture: WPF desktop and CLI agent over shared .NET libraries, a loopback-only Python engine for Nmap and TShark, and local SQLite storage" loading="lazy"></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <p class="eyebrow">Capabilities</p>
+  <h2>What it does</h2>
+  <div class="cards">
+    <article class="card reveal"><span>01</span><h3>Discovery that cannot hang</h3><p>Nmap with per-host time limits, bounded retries and no DNS pass. The console shows Nmap's real percentage, estimated time left and latest event, and names any device it had to skip.</p></article>
+    <article class="card reveal"><span>02</span><h3>CVE matching with context</h3><p>Service versions become CPE names and are matched against the NVD. Known-exploited (KEV) CVEs are raised to at least High and EPSS adds a 30-day exploitation probability. Answers are cached for 24 hours.</p></article>
+    <article class="card reveal"><span>03</span><h3>One explainable score</h3><p>A 0-100 score and a grade from a formula printed in every report. Fixed, accepted-risk and false-positive findings stay listed but do not count.</p></article>
+    <article class="card reveal"><span>04</span><h3>Scan comparison</h3><p>Compare two scans: new and closed ports, new and resolved findings, score before and after. The Agent's <code>compare</code> command does the same for host results and sets an exit code for scripts.</p></article>
+    <article class="card reveal"><span>05</span><h3>Host assessment</h3><p>The same engine powers the “This PC Security” screen and a single-file Agent: firewall, SMBv1, RDP, UAC, Defender, updates, auto sign-in and every listening port with the program that owns it. A setting it cannot read is “Unknown”, never a pass.</p></article>
+    <article class="card reveal"><span>06</span><h3>Wi-Fi, passwords and traffic</h3><p>Wi-Fi encryption audit, password strength and offline hash audit (nothing saved or logged), and a TShark capture window that records protocol, talkers and DNS lookups, never payloads.</p></article>
+  </div>
+</div>
+</section>
+
+<section class="section alt">
+<div class="container">
+  <p class="eyebrow">Scoring</p>
+  <h2>The formula is on screen, not hidden.</h2>
+  <div class="two-box" style="margin-top:20px;align-items:start">
+    <div class="box"><h3>Deduction per active finding</h3>
+      <table class="table"><tr><th>Severity</th><th>Points</th></tr><tr><td>Critical</td><td>−25</td></tr><tr><td>High</td><td>−12</td></tr><tr><td>Medium</td><td>−5</td></tr><tr><td>Low</td><td>−1</td></tr></table></div>
+    <div class="box"><h3>Score to grade</h3>
+      <table class="table"><tr><th>Score</th><th>Grade</th></tr><tr><td>90 – 100</td><td>A</td></tr><tr><td>75 – 89</td><td>B</td></tr><tr><td>60 – 74</td><td>C</td></tr><tr><td>40 – 59</td><td>D</td></tr><tr><td>below 40</td><td>F</td></tr></table></div>
+  </div>
+  <p class="section-intro" style="margin-top:22px">Starts at 100, floor 0. Keyword-only CVE matches are listed but not scored, because a bare protocol name once matched a 2002 vulnerability and cost a modern PC points it did not deserve.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <p class="eyebrow">Decisions</p>
+  <h2>Engineering choices, and why.</h2>
+  <div class="timeline timeline-compact">
+    <article class="reveal"><div class="date">ISOLATION</div><h3>A Python engine behind a typed job API</h3><p class="company">Nmap and TShark are separate programs, so they stay behind a process boundary</p><ul><li>Loopback only, a random per-user token, a Host-header check, and no endpoint that accepts a command string.</li></ul></article>
+    <article class="reveal"><div class="date">SAFETY</div><h3>Scope enforced twice</h3><p class="company">Private address space only, capped at a /16</p><ul><li>The same rules run in C# and in the engine, plus your configured authorised ranges and excluded hosts.</li></ul></article>
+    <article class="reveal"><div class="date">HONESTY</div><h3>Unknown is a valid answer</h3><p class="company">Evidence and confidence on every finding</p><ul><li>Unreadable settings are reported as Unknown and every Agent report lists what was not checked, so a clean result is never mistaken for full coverage.</li></ul></article>
+    <article class="reveal"><div class="date">DEPENDENCIES</div><h3>Licence-aware by design</h3><p class="company">Dropped GPL packages, pinned versions that changed terms</p><ul><li>PDF export uses WebView2 instead of a PDF library; Nmap, Npcap and Wireshark are detected, never bundled; every dependency is recorded in the third-party notices.</li></ul></article>
+    <article class="reveal"><div class="date">SECURITY OF THE TOOL</div><h3>Reports cannot attack the analyst</h3><p class="company">Hostnames and banners come from the network</p><ul><li>Spreadsheet exports neutralise formula-style cells; recovered secrets are never written to disk or logs.</li></ul></article>
+  </div>
+</div>
+</section>
+
+<section class="section alt">
+<div class="container">
+  <p class="eyebrow">Quality</p>
+  <h2>Built to be tested.</h2>
+  <div class="live-grid">
+    <div class="live-stat"><span class="live-value">220+</span><span class="live-label">C# tests (xUnit)</span></div>
+    <div class="live-stat"><span class="live-value">46</span><span class="live-label">Engine tests (pytest)</span></div>
+    <div class="live-stat"><span class="live-value">2</span><span class="live-label">Test suites run in CI</span></div>
+  </div>
+  <p class="section-intro" style="margin-top:26px">The engine tests use a fake <code>nmap</code>, so the suite runs anywhere without scanning a network. Parsers, scoring, scope checks and scan comparison are covered by unit tests.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <p class="eyebrow">Honest limits</p>
+  <h2>What it does not do yet.</h2>
+  <div class="note-box">
+    <p><strong>Platform.</strong> Windows only. The Agent and the desktop app read Windows settings and use the WLAN API.</p>
+    <p><strong>Coverage.</strong> The Agent does not yet check individual missing patches, password policy or BitLocker, and CVE matching covers a built-in list of recognised products.</p>
+    <p><strong>Wi-Fi.</strong> WPS and rogue access-point detection need monitor-mode capture and are not implemented.</p>
+    <p style="margin-bottom:0"><strong>Use.</strong> It is a defensive tool for networks you own or are authorised to assess. Findings marked as leads or heuristics must be verified before you act on them.</p>
+  </div>
+</div>
+</section>
+
+<section class="section alt">
+<div class="container">
+  <p class="eyebrow">Try it</p>
+  <h2>Run it locally.</h2>
+  <div class="hero-card" style="max-width:760px">
+    <div class="terminal-top"><i></i><i></i><i></i></div>
+    <pre><code>git clone https://github.com/saifullah185032-ai/NetShield
+cd NetShield
+
+<span class="m"># install Nmap from nmap.org, then open NetShield.sln
+# set NetShield.Desktop as startup project and press F5</span>
+
+<span class="m"># or run the Agent from a terminal</span>
+dotnet run --project src/NetShield.Agent -- scan --cve</code></pre>
+  </div>
+  <div class="actions">
+    <a class="button primary repo-pending" href="https://github.com/saifullah185032-ai/NetShield" data-repo="NetShield" target="_blank" rel="noopener">View code on GitHub ↗</a>
+    <a class="button secondary" href="index.html#contact">Contact me</a>
+    <a class="button secondary" href="index.html#projects">← All projects</a>
+  </div>
+</div>
+</section>
+</main>
+
+<footer><div class="container"><span>© <span id="year">2026</span> Saif Ullah · Muscat, Oman</span><span><a href="index.html#home">Home</a> · <a href="https://github.com/saifullah185032-ai" rel="noopener">GitHub</a> · Built with GitHub Pages</span></div></footer>
+<script src="script.js"></script>
+</body>
+</html>
