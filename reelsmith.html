@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Reelsmith: a Windows video editor in C# / .NET 10 that removes frames, shuffles, adds captions and voiceovers, and handles long videos section by section. Case study by Saif Ullah.">
+<title>Reelsmith | Project case study | Saif Ullah</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#060d14">
+<meta property="og:title" content="Reelsmith | Project case study | Saif Ullah">
+<meta property="og:description" content="A Windows video editor that processes long videos in sections, with a frame editor and an offline signed-licence system.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saifullah185032-ai.github.io/reelsmith.html">
+<meta property="og:image" content="https://saifullah185032-ai.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html#home"><span class="brand-badge">SU</span><span class="brand-text">Saif Ullah<span class="brand-sub">Enterprise Systems · AI & Data</span></span></a>
+    <nav id="site-nav" aria-label="Main"><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a></nav>
+    <div class="tools"><button class="icon-btn" id="theme-btn" aria-label="Toggle light and dark theme">☀</button><button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Project case study · Windows desktop app</p>
+      <h1>Reel<span>smith</span></h1>
+      <p class="lead">A video editor that turns long recordings into finished videos: remove unwanted frames, trim, shuffle, add captions, music and script voiceovers. It works in sections so even a 30-minute video never fills the disk. Built in C# / .NET 10 and WPF.</p>
+      <div class="actions">
+        <a class="button primary repo-pending" href="https://github.com/saifullah185032-ai/reelsmith" data-repo="reelsmith" target="_blank" rel="noopener">Download and docs on GitHub ↗</a>
+        <a class="button secondary" href="index.html#projects">← Back to projects</a>
+      </div>
+      <div class="tags"><b>C#</b><b>.NET 10</b><b>WPF</b><b>FFmpeg</b><b>Inno Setup</b><b>Azure Speech</b><b>ECDSA licensing</b></div>
+    </div>
+    <div class="hero-card">
+      <div class="terminal-top"><i></i><i></i><i></i></div>
+      <pre><code><span class="c">1  Your videos</span>
+   drop files or a folder
+<span class="c">2  What do you want to make</span>
+   YouTube · Shorts · Square · …
+<span class="c">3  Preview and cut</span>
+   player · timeline · frame editor
+<span class="c">4  Make my video</span>
+   progress · time left · sound on finish</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="At a glance"><div class="container">
+  <div class="stat"><b>3</b><span>Processing paths, chosen automatically</span></div>
+  <div class="stat"><b>30+ min</b><span>Videos handled section by section</span></div>
+  <div class="stat"><b>500</b><span>Separate frame cuts per video</span></div>
+  <div class="stat"><b>14 days</b><span>Free trial, then an offline signed key</span></div>
+</div></section>
+
+<section class="section">
+<div class="container reveal">
+  <p class="eyebrow">Overview</p>
+  <h2>Calm for beginners, fast for long videos.</h2>
+  <div class="two-col">
+    <p><strong>The problem.</strong> Editing a long recording usually means a heavy editor, a learning curve, and tools that save every frame as a picture first. A 30-minute 1080p video is about 54,000 frames and can need 15 to 25 GB of disk before anything is finished.</p>
+    <p><strong>The approach.</strong> One obvious path of four numbered steps, and an engine that picks the cheapest correct method for each job: copy when nothing needs re-encoding, one direct pass when it does, and section-by-section processing for the shuffle effect so disk use stays small.</p>
+  </div>
+</div>
+</section>
+
+<section class="section alt">
+<div class="container">
+  <p class="eyebrow">How it decides</p>
+  <h2>Three processing paths.</h2>
+  <p class="section-intro">Reelsmith inspects what you asked for and picks the path automatically, so a simple trim of hours of video takes seconds and a shuffle never writes the whole video as pictures.</p>
+  <div class="diagram reveal" style="margin-top:28px"><img src="assets/reelsmith-pipeline.svg" alt="Reelsmith picks fast copy, direct export or large-video shuffle depending on the edit" loading="lazy"></div>
+  <table class="table" style="margin-top:22px">
+    <tr><th>Path</th><th>Used when</th><th>Disk use</th><th>Quality</th></tr>
+    <tr><td>Fast copy</td><td>Trim only, or remove or replace sound</td><td>Almost none</td><td>No loss</td></tr>
+    <tr><td>Direct export</td><td>Captions, shape, size, exact cut, removed frames</td><td>Only the finished file</td><td>Re-encoded once</td></tr>
+    <tr><td>Large-video shuffle</td><td>Shuffle effect</td><td>About two sections (1-2 GB)</td><td>Re-encoded once</td></tr>
+  </table>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <p class="eyebrow">Capabilities</p>
+  <h2>What it does</h2>
+  <div class="cards">
+    <article class="card reveal"><span>01</span><h3>Frame editor</h3><p>Step through frames, mark a range, delete a single frame or a long stretch, with undo and redo. The matching moments are cut from the video's own sound so picture and sound stay together. Removals are remembered per video in the queue.</p></article>
+    <article class="card reveal"><span>02</span><h3>Large-video shuffle</h3><p>The video is split into sections that are shuffled and encoded in parallel, their pictures deleted, then joined without re-encoding. Disk space is estimated first, the drive with the most room is used, and leftovers from a crash are cleaned up on start.</p></article>
+    <article class="card reveal"><span>03</span><h3>Captions, music and voiceovers</h3><p>Write a script and have it read by an offline Windows voice or a Microsoft online neural voice, using your own Azure key. The video length can follow your own sound by cutting, repeating or holding the last picture.</p></article>
+    <article class="card reveal"><span>04</span><h3>Shapes and presets</h3><p>Convert to YouTube, Shorts or square formats, choose a smaller size, save presets, queue several videos and preview ten seconds before committing.</p></article>
+    <article class="card reveal"><span>05</span><h3>Built to fail kindly</h3><p>If the graphics card fails the app retries on the processor, a failed fast copy falls back to re-encoding, and errors are plain sentences that name the file. A "Report problem" button bundles the logs.</p></article>
+    <article class="card reveal"><span>06</span><h3>Accessible by design</h3><p>Light, dark or follow-Windows themes, three text sizes, full keyboard shortcuts and a right-to-left layout with an Arabic translation. Screens always fit the display and scroll on small ones.</p></article>
+  </div>
+</div>
+</section>
+
+<section class="section alt">
+<div class="container">
+  <p class="eyebrow">Licensing</p>
+  <h2>An offline licence system with a free trial.</h2>
+  <div class="two-col">
+    <p>Keys are <strong>signed with ECDSA P-256</strong>. The app contains only the public key, so customers cannot create keys; only the vendor's private key can. A key carries an expiry date and can optionally be locked to one computer.</p>
+    <p>The 14-day trial state is stored sealed in two places, and moving the clock back is detected. When a trial or key expires the app still opens, so people can see their work, but exporting and previewing are blocked until a valid key is activated.</p>
+  </div>
+  <div class="note-box" style="margin-top:22px"><strong>Honest limit.</strong> Offline licensing raises the effort needed to share a key but cannot stop a determined attacker. It is designed for honest customers, not for DRM.</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <p class="eyebrow">Decisions</p>
+  <h2>Engineering choices, and why.</h2>
+  <div class="timeline timeline-compact">
+    <article class="reveal"><div class="date">PERFORMANCE</div><h3>Copy when possible, encode once when not</h3><p class="company">Most edits do not need two encodes</p><ul><li>Choosing the path automatically means a trim of hours of video takes seconds and loses no quality.</li></ul></article>
+    <article class="reveal"><div class="date">DISK SAFETY</div><h3>Process in sections, never the whole video</h3><p class="company">A full frame dump would need tens of gigabytes</p><ul><li>Space is checked for both the work drive and the output drive, with a clear message instead of a half-finished failure.</li></ul></article>
+    <article class="reveal"><div class="date">RESILIENCE</div><h3>Every failure has a fallback</h3><p class="company">Graphics card, fast copy and leftover work folders</p><ul><li>Hardware errors retry on the processor, and stale work folders are removed at start-up.</li></ul></article>
+    <article class="reveal"><div class="date">DESIGN</div><h3>One primary button per area</h3><p class="company">A studio that is calm rather than crowded</p><ul><li>Numbered steps replace a manual, with friendly wording, progress with time left, and sound on finish.</li></ul></article>
+    <article class="reveal"><div class="date">DEPENDENCIES</div><h3>FFmpeg bundled with its licence file</h3><p class="company">Shipped with the installer, notices kept</p><ul><li>An installer with a runtime-bundled variant, so a PC without .NET can still install.</li></ul></article>
+  </div>
+</div>
+</section>
+
+<section class="section alt">
+<div class="container">
+  <p class="eyebrow">Honest limits</p>
+  <h2>What to know.</h2>
+  <div class="note-box">
+    <p><strong>Fast cut.</strong> Copying the picture is instant, but the new start can be up to a couple of seconds earlier than chosen. Use Exact cut for the precise frame.</p>
+    <p><strong>Frame numbers.</strong> For variable-frame-rate recordings (some phone and screen videos) a deleted frame can be off by one.</p>
+    <p><strong>Online voices.</strong> Microsoft neural voices need internet and your own Azure key; Azure may charge for use.</p>
+    <p style="margin-bottom:0"><strong>Platform.</strong> Windows only, with FFmpeg doing the video work.</p>
+  </div>
+  <div class="actions">
+    <a class="button primary repo-pending" href="https://github.com/saifullah185032-ai/reelsmith" data-repo="reelsmith" target="_blank" rel="noopener">Download and docs on GitHub ↗</a>
+    <a class="button secondary" href="index.html#contact">Contact me</a>
+    <a class="button secondary" href="index.html#projects">← All projects</a>
+  </div>
+</div>
+</section>
+</main>
+
+<footer><div class="container"><span>© <span id="year">2026</span> Saif Ullah · Muscat, Oman</span><span><a href="index.html#home">Home</a> · <a href="https://github.com/saifullah185032-ai" rel="noopener">GitHub</a> · Built with GitHub Pages</span></div></footer>
+<script src="script.js"></script>
+</body>
+</html>

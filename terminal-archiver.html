@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Terminal Archiver: a .NET 10 Windows service that collects diagnostics on a schedule into verified archives, with self-healing, an execution lock and Event Log monitoring. Case study by Saif Ullah.">
+<title>Terminal Archiver | Project case study | Saif Ullah</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#060d14">
+<meta property="og:title" content="Terminal Archiver | Project case study | Saif Ullah">
+<meta property="og:description" content="A resilient .NET 10 Windows service for scheduled diagnostics collection: verified archives, health reporting and crash recovery.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saifullah185032-ai.github.io/terminal-archiver.html">
+<meta property="og:image" content="https://saifullah185032-ai.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html#home"><span class="brand-badge">SU</span><span class="brand-text">Saif Ullah<span class="brand-sub">Enterprise Systems · AI & Data</span></span></a>
+    <nav id="site-nav" aria-label="Main"><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a></nav>
+    <div class="tools"><button class="icon-btn" id="theme-btn" aria-label="Toggle light and dark theme">☀</button><button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Project case study · Internal tool <b class="badge" style="margin-left:6px;font-size:.65rem;border:1px solid var(--accent2);color:var(--accent2);padding:2px 8px;border-radius:99px">Proprietary</b></p>
+      <h1>Terminal <span>Archiver</span></h1>
+      <p class="lead">A background Windows service that collects diagnostics from self-service terminals on a schedule and packages them into verified, optionally password-protected archives. It reports its own health, detects hung runs and recovers after crashes or power loss. Built on .NET 10.</p>
+      <div class="actions">
+        <a class="button primary" href="mailto:Saif.pro.ds@gmail.com?subject=Terminal%20Archiver">Ask for details</a>
+        <a class="button secondary" href="index.html#projects">← Back to projects</a>
+      </div>
+      <div class="tags"><b>C#</b><b>.NET 10</b><b>Windows Service</b><b>Event Log</b><b>Watchdog</b><b>Inno Setup</b><b>xUnit</b></div>
+    </div>
+    <div class="hero-card">
+      <div class="terminal-top"><i></i><i></i><i></i></div>
+      <pre><code><span class="m"># the same executable is the service and the CLI</span>
+<span class="c">&gt;</span> TerminalArchiver.exe --health
+<span class="m">state: Healthy   last success: 02:00</span>
+
+<span class="c">&gt;</span> TerminalArchiver.exe --run-once
+<span class="m">exit 0 done · 2 failed · 4 another run holds the lock</span>
+
+<span class="c">&gt;</span> TerminalArchiver.exe --event-log status</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="At a glance"><div class="container">
+  <div class="stat"><b>158</b><span>Automated tests</span></div>
+  <div class="stat"><b>7k+</b><span>Lines of C# in the service</span></div>
+  <div class="stat"><b>8</b><span>Phases in every run, all logged and timed</span></div>
+  <div class="stat"><b>1</b><span>Executable: the service and the command-line tool</span></div>
+</div></section>
+
+<section class="section">
+<div class="container reveal">
+  <p class="eyebrow">Overview</p>
+  <h2>Collect diagnostics without breaking the machine.</h2>
+  <div class="two-col">
+    <p><strong>The problem.</strong> Getting diagnostics off a fleet of terminals by hand is slow and error-prone, and tracing left switched on, a full disk, or a half-written archive can cause the very incident you are investigating. A mistake on a machine that serves customers is expensive.</p>
+    <p><strong>The approach.</strong> A service that treats safety as the main feature: nothing is deleted until the archive is verified, tracing is always restored, an overlapping run is impossible, and every failure is visible in the log, the health report and the Windows Event Log.</p>
+  </div>
+</div>
+</section>
+
+<section class="section alt">
+<div class="container">
+  <p class="eyebrow">How a run works</p>
+  <h2>Eight phases, with safety nets around them.</h2>
+  <div class="diagram reveal" style="margin-top:28px"><img src="assets/terminal-archiver-run.svg" alt="One archive run in eight phases with execution lock, watchdog, recovery marker and event log as safety nets" loading="lazy"></div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <p class="eyebrow">Resilience</p>
+  <h2>What happens when something is wrong.</h2>
+  <table class="table">
+    <tr><th>Situation</th><th>Behaviour</th></tr>
+    <tr><td>Configuration missing or unreadable</td><td>The service keeps running, logs the exact reason, reports Unhealthy and starts working when the file appears</td></tr>
+    <tr><td>Bad or unknown setting</td><td>Logged with a "did you mean" hint; the rest of the configuration still applies</td></tr>
+    <tr><td>Encryption on but no password</td><td>Runs are blocked; nothing is ever written unencrypted</td></tr>
+    <tr><td>A source is missing</td><td>Warning, and the run continues with the rest</td></tr>
+    <tr><td>A phase throws</td><td>Run marked failed with the phase name, tracing restored, retried later</td></tr>
+    <tr><td>A run hangs</td><td>Cancelled after a limit; if still stuck, tracing is restored and the process exits so Windows restarts the service</td></tr>
+    <tr><td>Crash or power loss mid-run</td><td>A recovery marker is found at next start and tracing is restored</td></tr>
+    <tr><td>Another run is already active</td><td>The new run is skipped and retried later, never recorded as a failure</td></tr>
+  </table>
+</div>
+</section>
+
+<section class="section alt">
+<div class="container">
+  <p class="eyebrow">Monitoring</p>
+  <h2>Failures that cannot hide.</h2>
+  <div class="cards">
+    <article class="card reveal"><span>Event Log</span><h3>Stable event IDs</h3><p>Events use a documented ID range with an explanation and a recommended action for each, so operations teams can alert on them without reading code.</p></article>
+    <article class="card reveal"><span>Noise control</span><h3>Aggregation, not floods</h3><p>The first failure is reported at once, repeats are summarised at a threshold with a cooldown, and a recovery event closes the loop when things work again.</p></article>
+    <article class="card reveal"><span>Privacy</span><h3>Secrets are redacted</h3><p>Messages are sanitised before they reach the log or the Event Log, so passwords and keys do not leak into monitoring.</p></article>
+    <article class="card reveal"><span>Health</span><h3>One machine-readable report</h3><p>A versioned health file with timestamps, last success, lock state and active failures, readable by a script or a monitoring agent through the CLI.</p></article>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <p class="eyebrow">Decisions</p>
+  <h2>Engineering choices, and why.</h2>
+  <div class="timeline timeline-compact">
+    <article class="reveal"><div class="date">DATA SAFETY</div><h3>Delete only what is verified and unchanged</h3><p class="company">Move mode is safe by construction</p><ul><li>Archives are verified before originals are touched, and a file that changed meanwhile is left alone.</li></ul></article>
+    <article class="reveal"><div class="date">CONCURRENCY</div><h3>A cross-process lock inside the orchestrator</h3><p class="company">Covers the service and the command-line run</p><ul><li>Abandoned locks are recovered, and contention has its own exit code so scripts can react.</li></ul></article>
+    <article class="reveal"><div class="date">DEPLOYMENT</div><h3>Plain batch scripts, no PowerShell</h3><p class="company">No execution-policy or signing surprises on locked-down machines</p><ul><li>A silent installer for fleet rollout, delayed automatic start, restart after a crash, and an installation test script.</li></ul></article>
+    <article class="reveal"><div class="date">COMPATIBILITY</div><h3>Additive changes only</h3><p class="company">Version 2.1 added monitoring without changing archive format</p><ul><li>An older configuration keeps working, and new settings have safe defaults.</li></ul></article>
+  </div>
+</div>
+</section>
+
+<section class="section alt">
+<div class="container">
+  <p class="eyebrow">Scope</p>
+  <h2>Internal tool, honest limits.</h2>
+  <div class="note-box">
+    <p><strong>Not public.</strong> It was built for internal operational use, so the code, installer and configuration are not published, and this page deliberately leaves out customer and environment details.</p>
+    <p style="margin-bottom:0"><strong>Scope.</strong> Windows only, no user interface, and no remote delivery of archives in this version.</p>
+  </div>
+  <div class="actions"><a class="button primary" href="mailto:Saif.pro.ds@gmail.com?subject=Terminal%20Archiver">Ask for details</a><a class="button secondary" href="index.html#projects">← All projects</a></div>
+</div>
+</section>
+</main>
+
+<footer><div class="container"><span>© <span id="year">2026</span> Saif Ullah · Muscat, Oman</span><span><a href="index.html#home">Home</a> · <a href="https://github.com/saifullah185032-ai" rel="noopener">GitHub</a> · Built with GitHub Pages</span></div></footer>
+<script src="script.js"></script>
+</body>
+</html>
