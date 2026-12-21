@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="YouTube AI Studio: a local-first Windows app in C# / .NET 10 that turns a topic into a fact-checked, licence-aware video package with Ollama, FFmpeg and a human review step. Case study by Saif Ullah.">
+<title>YouTube AI Studio | Project case study | Saif Ullah</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#060d14">
+<meta property="og:title" content="YouTube AI Studio | Project case study | Saif Ullah">
+<meta property="og:description" content="A local-first Windows studio that turns a topic into a fact-checked, licence-aware video package, with a human always in the loop.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saifullah185032-ai.github.io/youtube-ai-studio.html">
+<meta property="og:image" content="https://saifullah185032-ai.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://saifullah185032-ai.github.io/youtube-ai-studio.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html#home"><span class="brand-badge">SU</span><span class="brand-text">Saif Ullah<span class="brand-sub">Enterprise Systems · AI & Data</span></span></a>
+    <nav id="site-nav" aria-label="Main"><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a></nav>
+    <div class="tools"><button class="icon-btn" id="theme-btn" aria-label="Toggle light and dark theme">☀</button><button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow" style="color:#f87171">Project case study · AI and video</p>
+      <h1>YouTube <span style="background:linear-gradient(100deg,#f87171,#fbbf24);-webkit-background-clip:text;background-clip:text">AI Studio</span></h1>
+      <p class="lead">A Windows studio that takes a topic and builds a complete video package: researched, fact-checked, narrated, rendered and credited, then stops for your review. Language models, voices and video all run on your own PC. Built in C# / .NET 10 and WPF.</p>
+      <div class="actions">
+        <a class="button primary" style="background:#f87171;border-color:#f87171" href="#pipeline">See how it works ↓</a>
+        <a class="button secondary repo-pending" data-repo="YouTubeAIStudio" href="https://github.com/saifullah185032-ai/YouTubeAIStudio" target="_blank" rel="noopener">Download and docs ↗</a>
+        <a class="button secondary" href="index.html#projects">← Back to projects</a>
+      </div>
+      <div class="tags"><b>C#</b><b>.NET 10</b><b>WPF</b><b>Ollama</b><b>FFmpeg</b><b>Piper TTS</b><b>SQLite</b><b>YouTube API</b><b>xUnit</b></div>
+    </div>
+    <div class="hero-card">
+      <div class="terminal-top"><i></i><i></i><i></i></div>
+      <pre><code><span class="m"># what one automatic run does</span>
+<span class="c">idea</span>      typed, from a file, or chosen
+<span class="c">sources</span>   relevant Wikipedia texts
+<span class="c">research</span>  claims  <span class="m">(gate: enough facts?)</span>
+<span class="c">script</span>    written from the sources
+<span class="c">check</span>     every sentence verified, repaired
+<span class="c">media</span>     licensed pictures, voice, render
+<span class="c">package</span>   video, SEO, thumbnail, credits
+<span class="c">stop</span>      ready for <b>your</b> review</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="At a glance"><div class="container">
+  <div class="stat"><b>275</b><span>Automated tests</span></div>
+  <div class="stat"><b>23k+</b><span>Lines of C# across 9 projects</span></div>
+  <div class="stat"><b>30</b><span>Screens, from research to upload</span></div>
+  <div class="stat"><b>3</b><span>Automatic recovery attempts per run, then it stops</span></div>
+</div></section>
+
+<section class="section">
+<div class="container">
+  <p class="eyebrow">In the app</p>
+  <h2>A look at the real thing.</h2>
+  <div class="gallery reveal" id="gallery">
+    <div class="gal-tabs" role="tablist"><button class="gal-tab on" data-i="0" data-src="assets/screenshots/yt-dashboard.png" data-cap="Everything at a glance: channels, scripts, rendered videos, media files, saved ideas and notifications, with the latest work listed below." data-alt="Dashboard screen of YouTube AI Studio">Dashboard</button><button class="gal-tab" data-i="1" data-src="assets/screenshots/yt-automation.png" data-cap="One click starts a run. Each stage shows its own status and a single progress bar, and nothing is approved or published for you." data-alt="Automation screen of YouTube AI Studio">Automation</button><button class="gal-tab" data-i="2" data-src="assets/screenshots/yt-agents.png" data-cap="Twelve specialised agents for strategy, topics, trends, research, scripts, fact-checking, rewriting, storyboards, SEO and more, each with its own model." data-alt="AI Agents screen of YouTube AI Studio">AI Agents</button><button class="gal-tab" data-i="3" data-src="assets/screenshots/yt-providers.png" data-cap="Picture makers are tried in your order: your own pictures folder, Stable Diffusion on your PC, then optional online services. Keys are stored encrypted." data-alt="AI Providers screen of YouTube AI Studio">AI Providers</button><button class="gal-tab" data-i="4" data-src="assets/screenshots/yt-schedule.png" data-cap="Choose when videos are made and how many, with a hard safety cap on automatic runs per channel per day." data-alt="Automation Schedule screen of YouTube AI Studio">Automation Schedule</button></div>
+    <figure class="gal-main"><div class="gal-bar"><i></i><i></i><i></i><span>YouTube AI Studio</span></div><img id="gal-img" src="assets/screenshots/yt-dashboard.png" alt="Dashboard screen of YouTube AI Studio"><figcaption id="gal-cap">Everything at a glance: channels, scripts, rendered videos, media files, saved ideas and notifications, with the latest work listed below.</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<section class="section alt">
+<div class="container reveal">
+  <p class="eyebrow">Overview</p>
+  <h2>Automation that stays honest.</h2>
+  <div class="two-col">
+    <p><strong>The problem.</strong> Making a researched video takes many tools and hours, and AI shortcuts invite trouble: invented facts, pictures with unclear rights, and the repetitive "template" channels that platforms now penalise.</p>
+    <p><strong>The approach.</strong> One pipeline where every stage has a rule. Scripts are written only from retrieved sources and fact-checked, pictures are accepted only with a usable licence and always credited, and the run always ends at a human review. The app never publishes anything on its own.</p>
+  </div>
+</div>
+</section>
+
+<section id="pipeline" class="section">
+<div class="container">
+  <p class="eyebrow">How it works</p>
+  <h2>Fifteen stages, each with a rule.</h2>
+  <p class="section-intro">Optional stages (pictures, footage, Shorts, SEO) fail soft: they add a note and the run still reaches review. Finished stages are kept if you stop, and you can resume.</p>
+  <div class="diagram reveal" style="margin-top:28px"><img src="assets/youtube-studio-pipeline.svg" alt="YouTube AI Studio autopilot pipeline from idea to human review" loading="lazy"></div>
+</div>
+</section>
+
+<section class="section alt">
+<div class="container">
+  <p class="eyebrow">Self-recovery</p>
+  <h2>It keeps going, but it never loops forever.</h2>
+  <p class="section-intro">After a run stops, the app decides whether to carry on by itself: at most three automatic attempts, and nothing is retried that cannot change. Pick what went wrong to see what it does.</p>
+  <div class="decider reveal" id="decider">
+    <div class="dec-list" role="group" aria-label="Pick a problem">
+      <button class="dec-btn on" data-k="closed">The app was closed mid-run</button>
+      <button class="dec-btn" data-k="timeout">The model timed out or the connection dropped</button>
+      <button class="dec-btn" data-k="nosrc-auto">No usable sources (idea chosen by the app)</button>
+      <button class="dec-btn" data-k="nosrc-user">No usable sources (topic typed by you)</button>
+      <button class="dec-btn" data-k="stall">A step is silent for 25 minutes</button>
+      <button class="dec-btn" data-k="slow">The model is too slow or runs out of memory</button>
+      <button class="dec-btn" data-k="missing">The model is not installed</button>
+      <button class="dec-btn" data-k="cap">The daily cap is reached</button>
+    </div>
+    <div class="dec-out" id="dec-out"></div>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <p class="eyebrow">Quality gate</p>
+  <h2>Not enough facts? The run does not continue.</h2>
+  <p class="section-intro">Research must find enough supported claims for the video length. Slide to see how many are required.</p>
+  <div class="calc reveal" id="gate">
+    <div class="calc-in">
+      <h3>Try the gate</h3>
+      <p>Choose the planned video length.</p>
+      <label style="grid-template-columns:90px 70px 1fr">Length <b id="gate-len">1 min</b><input type="range" id="gate-in" min="30" max="900" step="30" value="60"></label>
+    </div>
+    <div class="calc-out"><b style="font-family:'Space Grotesk',sans-serif;font-size:3.4rem;line-height:1" id="gate-n">3</b><span style="color:var(--muted)">supported claims needed</span><p id="gate-text">max(3, 60 s ÷ 30) = 3</p></div>
+  </div>
+</div>
+</section>
+
+<section class="section alt">
+<div class="container">
+  <p class="eyebrow">Capabilities</p>
+  <h2>What it does</h2>
+  <div class="cards">
+    <article class="card reveal"><span>01</span><h3>Research and fact-check</h3><p>Relevant Wikipedia sources become claims; the script is written from them and every sentence is checked. Unsupported sentences are rewritten or removed, and the original is kept as version 1.</p></article>
+    <article class="card reveal"><span>02</span><h3>Licence-aware pictures and clips</h3><p>Free pictures from Wikimedia Commons are used only under public-domain, CC0, CC BY or CC BY-SA terms and credited automatically. For generated pictures, makers are tried in the order you set: your own folder, Stable Diffusion on your PC, then optional online services.</p></article>
+    <article class="card reveal"><span>03</span><h3>Voice, render and Shorts</h3><p>Narration with Piper or Windows voices, a renderer with slow zoom and subtitles, a graphics-card encoder when available, and vertical Shorts with large captions.</p></article>
+    <article class="card reveal"><span>04</span><h3>Reelsmith engine inside</h3><p>Video Tools reuses the Reelsmith editing engine: cut, remove frames, reshape, shuffle, music and voice-over, and it can build the main video from your own footage over the narration.</p></article>
+    <article class="card reveal"><span>05</span><h3>An upload package you control</h3><p>Video, subtitles, thumbnail, title, description with credits, tags and a checklist in one folder. Optional upload goes to YouTube as <strong>private</strong> only, using Google sign-in with a desktop OAuth client.</p></article>
+    <article class="card reveal"><span>06</span><h3>Many channels, many agents</h3><p>Separate channels with their own language, tone and rules, plus twelve specialised agents for strategy, topics, trends, research, scripts, fact-checking, storyboards and SEO, and a scheduler with notifications.</p></article>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <p class="eyebrow">AI, keys and voices</p>
+  <h2>Local first, with optional online helpers.</h2>
+  <div class="cards">
+    <article class="card reveal"><span>Text</span><h3>Local language models</h3><p>All writing, research and fact-checking runs through <strong>Ollama</strong> on your PC. Each task (topics, research, script, fact-check, SEO, translation) can use its own model, and a built-in advisor recommends models that fit your memory. The chosen model is never swapped silently, and a missing model stops the run at once with instructions.</p></article>
+    <article class="card reveal"><span>Voices</span><h3>Free, local narration</h3><p><strong>Piper</strong> and the built-in <strong>Windows voices</strong>, with a fallback voice if one fails mid-run. Nothing is sent to the cloud.</p></article>
+    <article class="card reveal"><span>Keys</span><h3>Encrypted, rotated, optional</h3><p>Keys for picture makers, stock media, web search and YouTube sign-in are stored encrypted for your Windows user. Several keys per service are rotated, and a key that hits its limit rests while the next one is used.</p></article>
+    <article class="card reveal"><span>Pictures</span><h3>An ordered chain of makers</h3><p>Your own folder, Stable Diffusion on your PC, then optional online makers such as Cloudflare Workers AI, AI Horde, OpenAI, Pollinations, Gemini or Hugging Face. The first one that is ready and works makes the picture.</p></article>
+  </div>
+  <table class="table" style="margin-top:26px">
+    <tr><th>Runs on your PC</th><th>Optional online</th></tr>
+    <tr><td>Language models (Ollama), narration (Piper, Windows), video (FFmpeg), database (SQLite), Stable Diffusion</td><td>Wikipedia and Commons sources, stock pictures and clips, online picture makers, web search, private YouTube upload</td></tr>
+  </table>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <p class="eyebrow">Compliance by design</p>
+  <h2>Rules built into the code, not the documentation.</h2>
+  <table class="table">
+    <tr><th>Risk</th><th>What the app does</th></tr>
+    <tr><td>Other people's videos</td><td>Never downloads or re-cuts them. Reference material is accepted only after the creator confirms they own it or have permission.</td></tr>
+    <tr><td>Invented facts</td><td>Scripts come only from retrieved sources and are fact-checked. When the reference is the only source, the app tells you to verify it yourself.</td></tr>
+    <tr><td>Picture rights</td><td>Non-commercial and no-derivatives licences are refused; credits are added to the description.</td></tr>
+    <tr><td>Repetitive, mass-produced content</td><td>A daily cap on automatic runs per channel (default 3, configurable), always-reviewed sensitive categories, and a mandatory human review step.</td></tr>
+    <tr><td>Synthetic media disclosure</td><td>Upload passes a flag so realistic synthetic content can be disclosed in YouTube Studio.</td></tr>
+    <tr><td>Privacy</td><td>Language model, voices, FFmpeg and the database run locally; the app contacts only the sources and services you enable.</td></tr>
+  </table>
+</div>
+</section>
+
+<section class="section alt">
+<div class="container">
+  <p class="eyebrow">Decisions</p>
+  <h2>Engineering choices, and why.</h2>
+  <div class="timeline timeline-compact">
+    <article class="reveal"><div class="date">LOCAL FIRST</div><h3>Ollama, Piper and FFmpeg on the user's PC</h3><p class="company">No cloud bill, no content leaving the machine</p><ul><li>The chosen model is never swapped silently, and slow-model and missing-model cases are explained in plain language.</li></ul></article>
+    <article class="reveal"><div class="date">RESILIENCE</div><h3>One layer owns each retry</h3><p class="company">Bad JSON, slow models and missing tools are handled in different places on purpose</p><ul><li>Every optional stage fails soft and notes what it skipped, so a run still reaches review.</li></ul></article>
+    <article class="reveal"><div class="date">LAYERING</div><h3>Domain, Application, Agents, Infrastructure, Media, Reelsmith, Desktop</h3><p class="company">Nine .NET projects with no I/O in the core rules</p><ul><li>New agents, voices, picture sources and video tools plug in through small interfaces.</li></ul></article>
+    <article class="reveal"><div class="date">TESTING</div><h3>Fakes for every external dependency</h3><p class="company">Autopilot tests run without a model, voice or network</p><ul><li>Real-FFmpeg tests run when FFmpeg is present and skip otherwise, and a harness runs the logic without Visual Studio.</li></ul></article>
+    <article class="reveal"><div class="date">SAFETY</div><h3>The app never publishes</h3><p class="company">Upload is off by default and private when on</p><ul><li>OAuth tokens and client secrets are stored encrypted for the current Windows user.</li></ul></article>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <p class="eyebrow">Honest limits</p>
+  <h2>What to know.</h2>
+  <div class="note-box">
+    <p><strong>Cap.</strong> The daily limit on automatic runs is the app's own safety setting (default 3) and can be changed per schedule.</p>
+    <p><strong>Hardware.</strong> Local models can be slow on a modest PC, so scripts are kept short and time estimates are shown.</p>
+    <p><strong>Dependencies.</strong> Needs Ollama with a model and FFmpeg installed, and internet for Wikipedia and Wikimedia Commons.</p>
+    <p><strong>Policy risk.</strong> Platform rules on AI and repetitive content change; the compliance notes carry a check date and need re-checking.</p>
+    <p style="margin-bottom:0"><strong>Status.</strong> Under active development. Some newer modules are still being validated on real runs, and the code is not public.</p>
+  </div>
+  <div class="actions"><a class="button primary" href="mailto:Saif.pro.ds@gmail.com?subject=YouTube%20AI%20Studio">Ask for details</a><a class="button secondary" href="index.html#projects">← All projects</a></div>
+</div>
+</section>
+<section class="section"><div class="container"><p class="eyebrow">More projects</p><div class="more"><a href="netshield.html"><small>Project</small><b>NetShield →</b></a><a href="ragforge.html"><small>Project</small><b>RAGForge →</b></a><a href="reelsmith.html"><small>Project</small><b>Reelsmith →</b></a><a href="terminal-archiver.html"><small>Project</small><b>Terminal Archiver →</b></a></div></div></section>
+</main>
+
+<footer><div class="container"><span>© <span id="year">2026</span> Saif Ullah · Muscat, Oman</span><span><a href="index.html#home">Home</a> · <a href="https://github.com/saifullah185032-ai" rel="noopener">GitHub</a> · Built with GitHub Pages</span></div></footer>
+<script src="script.js?v=8"></script>
+</body>
+</html>

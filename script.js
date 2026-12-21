@@ -169,7 +169,7 @@
   // Stack explorer
   var ep = document.getElementById('ex-p');
   if (ep) {
-    var data = { 'NetShield': ['C#', '.NET 10', 'WPF', 'Python', 'FastAPI', 'Nmap', 'NVD · EPSS', 'SQLite'], 'RAGForge': ['C#', '.NET 9', 'RAG', 'Ollama', 'Qdrant', 'Hybrid search', 'Docker'], 'Reelsmith': ['C#', 'WPF', 'FFmpeg', 'Installer', 'Licensing'], 'Terminal Archiver': ['C#', '.NET 10', 'Windows Service', 'Resilience', 'Deployment'] };
+    var data = { 'NetShield': ['C#', '.NET 10', 'WPF', 'Python', 'FastAPI', 'Nmap', 'NVD · EPSS', 'SQLite'], 'RAGForge': ['C#', '.NET 9', 'RAG', 'Ollama', 'Qdrant', 'Hybrid search', 'Docker'], 'Reelsmith': ['C#', 'WPF', 'FFmpeg', 'Installer', 'Licensing'], 'Terminal Archiver': ['C#', '.NET 10', 'Windows Service', 'Resilience', 'Deployment'], 'YouTube AI Studio': ['C#', '.NET 10', 'WPF', 'Ollama', 'FFmpeg', 'SQLite', 'YouTube API'] };
     var all = []; Object.keys(data).forEach(function (k) { data[k].forEach(function (t) { if (all.indexOf(t) < 0) all.push(t); }); });
     var et = document.getElementById('ex-t'), note = document.getElementById('ex-note'), cur = null;
     Object.keys(data).forEach(function (k) { var b = document.createElement('button'); b.className = 'chip-btn'; b.textContent = k; b.dataset.k = k; ep.appendChild(b); });
@@ -185,4 +185,46 @@
       note.textContent = t + ' appears in: ' + used.join(', ') + '.';
     });
   }
+})();
+
+/* ---- YouTube AI Studio quality gate demo ---- */
+(function () {
+  var inp = document.getElementById('gate-in'); if (!inp) return;
+  function upd() {
+    var s = +inp.value, n = Math.max(3, Math.floor(s / 30)), m = Math.floor(s / 60), r = s % 60;
+    document.getElementById('gate-len').textContent = (m ? m + ' min' : '') + (m && r ? ' ' : '') + (r ? r + ' s' : '');
+    document.getElementById('gate-n').textContent = n;
+    document.getElementById('gate-text').textContent = 'max(3, ' + s + ' s ÷ 30) = ' + n;
+  }
+  inp.addEventListener('input', upd); upd();
+})();
+
+/* ---- screenshot gallery ---- */
+(function () {
+  var g = document.getElementById('gallery'); if (!g) return;
+  var img = document.getElementById('gal-img'), cap = document.getElementById('gal-cap'), tabs = g.querySelectorAll('.gal-tab');
+  tabs.forEach(function (t) { t.addEventListener('click', function () {
+    tabs.forEach(function (x) { x.classList.remove('on'); }); t.classList.add('on'); img.classList.add('swap');
+    setTimeout(function () { img.src = t.dataset.src; img.alt = t.dataset.alt; cap.textContent = t.dataset.cap; img.classList.remove('swap'); }, 180);
+  }); });
+  img.addEventListener('click', function () { var lb = document.querySelector('.lightbox'); if (!lb) return; lb.querySelector('img').src = img.src; lb.querySelector('img').alt = img.alt; lb.classList.add('open'); });
+})();
+
+/* ---- self-recovery decider (rules from the app's recovery logic) ---- */
+(function () {
+  var d = document.getElementById('decider'); if (!d) return;
+  var rules = {
+    closed:   ['resume', 'Resume', 'Picks up where it stopped', 'The run is marked Interrupted. You can resume it, and the scheduler resumes unfinished runs from the last two days by itself when the app starts (up to two per channel). Finished stages are kept.'],
+    timeout:  ['resume', 'Resume after a wait', 'Waits about 10, 20, then 30 seconds', 'A timeout, lost connection, busy model, rate limit or server error is treated as temporary. The run resumes after a growing wait, for at most three automatic attempts.'],
+    'nosrc-auto': ['idea', 'Try another idea', 'Moves to the next best idea', 'Because the app chose the idea and no script exists yet, it tries simpler searches and then the next best idea. Work done after a script exists is never thrown away for a new idea.'],
+    'nosrc-user': ['stop', 'Stops and tells you', 'No automatic retry', 'You typed the topic, so the app will not swap it. It asks for a plainer topic, a broader one, a shorter length or your own source text.'],
+    stall:    ['resume', 'Stops the stuck step', 'Then resumes after 5 seconds', 'Long steps report after every scene or call, so 25 quiet minutes means a hung model, download or FFmpeg. The step is cancelled and the run resumes, within the same three attempts.'],
+    slow:     ['resume', 'Falls back to a smaller model', 'Only after a real failure, and it says so', 'The model you chose is always used first. Only if it really fails with a slowness or memory problem does the run switch to a smaller installed model. Loops, a stopped Ollama or a missing model never trigger a swap.'],
+    missing:  ['stop', 'Stops at once', 'Instead of failing minutes later', 'A preflight check finds the missing model before any work starts and tells you how to download it or choose another, then you press Resume.'],
+    cap:      ['stop', 'Stops, not retried', 'A setting, not a fault', 'The daily cap on automatic runs per channel (default 3, configurable) is the app\'s own safety limit. Paused channels, a missing voice and cancelled runs are also never retried.']
+  };
+  var out = document.getElementById('dec-out');
+  function show(k) { var r = rules[k]; out.className = 'dec-out ' + r[0]; out.innerHTML = '<span class="pill">' + r[1] + '</span><b>' + r[2] + '</b><p>' + r[3] + '</p>'; }
+  d.querySelectorAll('.dec-btn').forEach(function (b) { b.addEventListener('click', function () { d.querySelectorAll('.dec-btn').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); show(b.dataset.k); }); });
+  show('closed');
 })();
